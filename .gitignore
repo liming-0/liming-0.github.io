@@ -1,0 +1,18 @@
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# local and confidential material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+# dependencies and local build/cache
+node_modules/
+__pycache__/
+.pytest_cache/
+.venv/

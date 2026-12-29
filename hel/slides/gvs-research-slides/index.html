@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="大母音推移（Great Vowel Shift）の研究動向。2014〜2026年の主要7文献を、各1ページのスライドで紹介します。">
+<meta name="theme-color" content="#172e43">
+<title>大母音推移（GVS）の研究動向｜主要7文献</title>
+<style>
+/* ===== 配色と基本設定 ===== */
+:root {
+  color-scheme: light;
+  --navy:#172e43; --ink:#26394b; --muted:#53667a;
+  --gold:#ca962c; --paper:#faf8f2; --blue:#e6edf0;
+  --sand:#f0e4c8; --rule:#d5d7d4; --white:#fff;
+  --canvas:#e9edf0;
+  font-family:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--canvas); color:var(--ink); }
+button,select { font:inherit; color:inherit; }
+button,select,a { -webkit-tap-highlight-color:transparent; }
+a { color:#365e80; text-decoration-thickness:.06em; text-underline-offset:.17em; overflow-wrap:anywhere; }
+a:hover { color:#192e43; }
+:focus-visible { outline:3px solid #af7800; outline-offset:3px; }
+button { cursor:pointer; }
+button:disabled { opacity:.38; cursor:default; }
+[hidden] { display:none!important; }
+
+/* ===== 閲覧用ツールバー ===== */
+.site-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:1rem; flex-wrap:wrap; max-width:1300px; margin:auto;
+  padding:16px 24px 12px;
+}
+.site-title { font-size:14px; font-weight:750; color:var(--navy); letter-spacing:.015em; }
+.actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.control {
+  min-height:40px; padding:7px 13px; background:#fff; border:1px solid #cbd3da;
+  border-radius:6px; font-weight:650; font-size:13px;
+}
+.control:hover:not(:disabled) { background:#f4f6f7; border-color:#8598ab; }
+.control.primary { background:var(--navy);color:#fff;border-color:var(--navy); }
+.control.primary:hover:not(:disabled) { background:#29455c; }
+.deck { width:min(calc(100% - 32px), 1280px); margin:0 auto; }
+.controls {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:12px; padding:14px 0 20px; 
+}
+.page-indicator {
+  font-size:14px; font-variant-numeric:tabular-nums; font-weight:700;
+  white-space:nowrap; text-align:center;
+}
+.mid-nav { display:flex; align-items:center; gap:12px; min-width:0; }
+.slide-select { max-width:min(440px, 38vw); }
+.status { min-height:1.5em; font-size:13px; text-align:center; color:var(--muted); }
+.deck-progress {
+  height:4px; width:100%; background:#d1d9df; margin-top:8px; overflow:hidden;
+}
+.deck-progress span {
+  display:block; background:var(--gold); height:100%; width:11.111%;
+  transition:width .16s ease-out;
+}
+.toolbar { display:none; }
+.js .toolbar { display:flex; }
+.js .controls.toolbar { display:flex; }
+.js .deck-progress.toolbar { display:block; }
+.slide-entry { margin-bottom:24px; }
+.js:not(.reading) .slide-entry:not(.current) { display:none; }
+.js:not(.reading) .slide-entry { margin-bottom:0; }
+.reading .slide-entry { scroll-margin-top:16px; }
+
+/* ===== スライド本体 =====
+   横長画面では16:9。小画面では読みやすさを優先し縦に伸ばす。
+   cqi単位はスライド幅を基準として文字や間隔を拡大縮小する。 */
+.slide {
+  container-type:inline-size;
+  position:relative; isolation:isolate;
+  background:var(--paper); border-left:clamp(5px,.95vw,12px) solid var(--gold);
+  overflow:hidden;
+  min-height:100%; 
+  box-shadow:0 8px 26px #172e4316;
+}
+.sheet {
+  padding:3.3cqi 4.5cqi 2.3cqi;
+  display:grid; grid-template-rows:auto 1fr auto auto;
+  gap:1.48cqi; min-height:100%;
+  font-size:clamp(13px,1.84cqi,24px);
+  line-height:1.46;
+}
+.sheet h2 {
+  margin:0 0 .55cqi; font-size:3.22cqi; line-height:1.3;
+  font-weight:790; color:var(--navy); letter-spacing:.012em;
+}
+.citation-title {
+  margin:0; font-size:1.51cqi; color:var(--muted);
+  line-height:1.4; min-height:3.5cqi;
+}
+.paper-header { padding-bottom:1.25cqi; border-bottom:1px solid var(--rule); }
+.paper-body {
+  display:grid; grid-template-columns: .85fr 1.15fr; gap:3.05cqi;
+  align-content:start; align-items:start;
+}
+.text-column { display:grid; gap:2.6cqi; }
+.group { min-width:0; }
+.group h3 { font-size:1.64cqi; line-height:1.35; margin:0 0 .7cqi;
+  color:var(--navy); border-bottom:.17cqi solid var(--gold); padding-bottom:.55cqi; }
+.group p { margin:0; }
+.exhibit { min-width:0; }
+.exhibit .fine { font-size:1.45cqi; line-height:1.5; color:var(--muted); margin:.6cqi 0 0; }
+.exhibit .mini { font-size:1.52cqi; font-weight:700; color:var(--muted); margin:.3cqi 0 .55cqi; }
+.exhibit .detail { font-size:1.65cqi; line-height:1.45; margin:.7cqi 0; }
+.diagram {
+  background:var(--blue); color:var(--navy); padding:.85cqi .85cqi;
+  text-align:center; font-weight:700; line-height:1.4;
+  display:grid; place-items:center; min-height:4.65cqi;
+}
+.diagram.gold { background:var(--sand); }
+.arrow { color:#a97413; font-size:2.1cqi; font-weight:800; text-align:center; align-self:center; }
+.flow { display:grid; grid-template-columns:1fr 2.1cqi 1.1fr; gap:.6cqi; align-items:stretch; margin-bottom:1cqi; }
+.flow.four { grid-template-columns:1fr 1.7cqi 1fr 1.7cqi 1fr 1.7cqi 1fr; }
+.flow.three { grid-template-columns:1fr 1.8cqi 1fr 1.8cqi 1fr; }
+.flow .ipa { font-size:2.2cqi; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:1cqi; }
+.matrix .diagram { min-height:5.3cqi; }
+.research-application { padding:1.15cqi; margin-top:1.35cqi; background:var(--sand); }
+.research-application h4 { font-size:1.5cqi; margin:0 0 .5cqi; color:var(--navy); }
+.research-application p { font-size:1.62cqi; margin:0; }
+.takeaway {
+  background:var(--sand); color:var(--navy); padding:.82cqi 1.15cqi;
+  font-size:1.69cqi; font-weight:750; line-height:1.42; margin:0;
+}
+.ref {
+  border-top:1px solid var(--rule); padding-top:.7cqi; display:flex; justify-content:space-between;
+  align-items:flex-start; gap:1cqi; font-size:1.02cqi; line-height:1.45; color:var(--muted);
+}
+.ref p { margin:0; }
+.page-no { flex:none; font-variant-numeric:tabular-nums; }
+
+/* 年代図：長さは著者の年代推定を模式的に表す。 */
+.timeline { display:grid; grid-template-columns:12cqi 1fr; gap:.7cqi .8cqi; align-items:center; margin:1.2cqi 0 .7cqi; font-size:1.42cqi; }
+.timeline .label { color:var(--navy); font-weight:700; }
+.track { height:1.65cqi; position:relative; }
+.track span { display:block; position:absolute; height:100%; }
+.track .earlier { left:0;width:67%;background:var(--blue);border:1px solid #cad3d9; }
+.track .gvs { left:35%;width:65%;background:var(--gold); }
+.ticks { grid-column:2; position:relative; height:1.7em; color:var(--muted); font-size:1.23cqi; }
+.ticks span { position:absolute; white-space:nowrap; }
+.ticks .left { left:0; } .ticks .middle { left:35%; transform:translateX(-22%); } .ticks .right { right:0; }
+.vowel-band { text-align:center; background:var(--blue); padding:.95cqi .6cqi; margin-bottom:.85cqi; }
+.vowel-band.low { background:var(--sand); }
+.vowel-band strong { display:block; font-size:2.5cqi; color:var(--navy); font-weight:750; margin-bottom:.6cqi; }
+.vowel-band span { font-size:1.53cqi; font-weight:700; color:var(--navy); }
+.levels { text-align:center; }
+.levels .diagram { font-size:1.93cqi; min-height:5.2cqi; }
+.levels .fine { margin:.3cqi 0; }
+.levels .arrow { margin:.5cqi 0; font-size:1.6cqi; }
+.summary .paper-body { grid-template-columns:1fr; gap:.8cqi; }
+.summary-row { display:grid; grid-template-columns:18.5cqi 1fr; gap:1.6cqi; align-items:stretch; }
+.summary-label { background:var(--blue); color:var(--navy); display:grid; place-items:center; font-weight:750; font-size:1.66cqi; padding:1cqi; text-align:center; }
+.summary-row:nth-child(2) .summary-label { background:var(--sand); }
+.summary-copy { border-bottom:1px solid var(--rule); padding:.4cqi 0 .8cqi; }
+.summary-copy p { margin:0; font-size:1.72cqi; line-height:1.5; }
+.summary-copy .studies { font-size:1.18cqi; color:var(--muted); margin-top:.6cqi; }
+
+/* 表紙 */
+.cover { background:var(--navy);color:var(--white); }
+.cover .sheet {
+  grid-template-rows:1fr auto; align-content:center; padding:7cqi 5cqi 4cqi;
+}
+.cover-content { align-self:center; }
+.cover-rule { width:8cqi; height:.55cqi; background:var(--gold); margin-bottom:2.3cqi; }
+.cover h1 { font-size:5.4cqi; line-height:1.25; letter-spacing:.02em; margin:0 0 3cqi; color:var(--white); }
+.cover .subtitle { color:#ead6a8; font-size:2.55cqi; margin:0 0 3cqi; }
+.cover .scope { font-size:2cqi; margin:0; }
+.cover .date { font-size:1.45cqi; margin:0; color:#e4ecf3; font-style:italic; }
+.cover .cover-content { max-width:93%; }
+
+/* 発表者ノート相当の補足（スライド枠外、必要時に展開） */
+.notes { margin:10px 0 0; border:1px solid #d4dce2; background:#fff; border-radius:5px; padding:8px 13px; font-size:13px; color:var(--muted); }
+.notes summary { cursor:pointer; color:var(--navy); font-weight:650; }
+.notes p { line-height:1.65; margin:8px 0 3px; }
+
+/* 大画面での横長スライド。高さが十分なら、操作部分も収まるよう調整。 */
+@media (min-width:800px) {
+  .slide { aspect-ratio:16 / 9; }
+  .sheet { height:100%; min-height:0; }
+}
+@media (min-width:800px) and (min-height:620px) {
+  .js:not(.reading) .deck { width:min(calc(100% - 32px),1280px,calc((100svh - 180px) * 16 / 9)); }
+}
+/* モバイル：無理に縮小せず、講読に適した縦長ページへ */
+@media (max-width:799px) {
+  .site-header { padding:12px 12px 8px; gap:9px; }
+  .site-title { width:100%;font-size:13px; }
+  .control { min-height:42px; padding:8px 10px; font-size:12px; }
+  .deck { width:calc(100% - 20px); }
+  .slide { overflow:visible; border-left-width:5px; }
+  .sheet { display:flex; flex-direction:column; gap:18px; padding:22px 18px 17px; font-size:16px; line-height:1.6; }
+  .sheet h2 { font-size:clamp(22px,5.8vw,32px); line-height:1.35; margin:0 0 8px; }
+  .citation-title { font-size:13px; min-height:0; }
+  .paper-header { padding-bottom:14px; }
+  .paper-body { display:flex; flex-direction:column; gap:22px; }
+  .paper-body > * { width:100%; }
+  .text-column { gap:20px; }
+  .group h3 { font-size:16px; margin-bottom:8px; padding-bottom:5px; border-bottom-width:2px; }
+  .exhibit .fine,.exhibit .mini,.exhibit .detail { font-size:14px; margin:8px 0; }
+  .diagram { min-height:56px; padding:10px 8px; }
+  .arrow { font-size:22px; }
+  .flow { grid-template-columns:1fr 22px 1.1fr; gap:4px; margin-bottom:10px; }
+  .flow.four { grid-template-columns:1fr 17px 1fr 17px 1fr 17px 1fr; }
+  .flow.three { grid-template-columns:1fr 18px 1fr 18px 1fr; }
+  .flow .ipa { font-size:22px; }
+  .grid2 { gap:8px; }
+  .matrix .diagram { min-height:60px; }
+  .research-application { padding:14px; margin-top:12px; }
+  .research-application h4,.research-application p { font-size:15px; }
+  .takeaway { font-size:15px; padding:11px 12px; line-height:1.55; }
+  .ref { padding-top:10px; font-size:11px; line-height:1.5; gap:8px; }
+  .timeline { grid-template-columns:108px 1fr; font-size:12px; gap:8px; margin:12px 0; }
+  .track { height:16px; } .ticks { font-size:10px; }
+  .vowel-band { padding:12px 7px; margin-bottom:10px; }
+  .vowel-band strong { font-size:25px; margin-bottom:6px; }
+  .vowel-band span { font-size:14px; }
+  .levels .diagram { font-size:18px; min-height:58px; }
+  .levels .arrow { font-size:16px; }
+  .summary .paper-body { gap:16px; }
+  .summary-row { display:block; }
+  .summary-label { font-size:15px; padding:9px; }
+  .summary-copy { padding:8px 0 12px; }
+  .summary-copy p { font-size:15px; }
+  .summary-copy .studies { font-size:12px; margin-top:5px; }
+  .cover .sheet { min-height:450px; padding:42px 23px 24px; justify-content:center; }
+  .cover h1 { font-size:clamp(36px,9vw,58px); margin:0 0 20px; }
+  .cover .subtitle { font-size:21px; margin:0 0 25px; }
+  .cover .scope { font-size:17px; line-height:1.55; }
+  .cover-rule { width:65px; height:5px; margin-bottom:20px; }
+  .cover .date { font-size:14px; margin-top:42px; }
+  .controls { gap:5px; padding:10px 0 15px; }
+  .mid-nav { gap:5px; flex-direction:column; }
+  .page-indicator { font-size:12px; }
+  .slide-select { max-width:44vw; min-height:34px; font-size:11px; padding:4px; }
+  .notes { font-size:12px; }
+}
+/* 印刷・PDF保存：全9枚を個別ページで出力 */
+@page { size: 13.333in 7.5in; margin: 0; }
+@media print {
+  body { background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .site-header,.toolbar,.notes,.status { display:none!important; }
+  .deck,.js:not(.reading) .deck { width:100%!important; max-width:none; margin:0; }
+  .slide-entry,.js:not(.reading) .slide-entry:not(.current) { display:block!important; margin:0!important; break-after:page; }
+  .slide-entry:last-of-type { break-after:auto; }
+  .slide { width:100%; aspect-ratio:16 / 9; box-shadow:none; break-inside:avoid; }
+  .sheet { height:100%; }
+}
+@media (prefers-reduced-motion:reduce) { .deck-progress span { transition:none; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="site-title">大母音推移（GVS）の研究動向</div>
+  <div class="actions toolbar" aria-label="閲覧オプション">
+    <button class="control" type="button" id="mode" aria-pressed="false">全ページ表示</button>
+    <button class="control" type="button" id="share">スライドリンクをコピー</button>
+    <button class="control" type="button" id="print">印刷 / PDF</button>
+  </div>
+</header>
+<main class="deck" id="deck" aria-label="大母音推移の研究動向スライド">
+  <!-- Slide 1 -->
+  <section class="slide-entry" id="slide-1" data-nav="表紙">
+    <article class="slide cover" aria-labelledby="heading-1">
+      <div class="sheet">
+        <div class="cover-content">
+          <div class="cover-rule" aria-hidden="true"></div>
+          <h1 id="heading-1">大母音推移（GVS）の<br>研究動向</h1>
+          <p class="subtitle" lang="en">Great Vowel Shift: Research Trends</p>
+          <p class="scope">主要7文献の比較（2014–2026年）</p>
+        </div>
+        <p class="date">2026年12月</p>
+      </div>
+    </article>
+    <details class="notes"><summary>この資料について</summary><p>GVSの統一性・年代・方言差を、主要7文献（論文、研究書、概説章）から整理した資料です。一部の文献は公開された要旨に基づく要約であり、全本文を精査した体系的レビューではありません。</p></details>
+  </section>
+
+  <!-- Slide 2 -->
+  <section class="slide-entry" id="slide-2" data-nav="Prichard (2014)">
+    <article class="slide" aria-labelledby="heading-2">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-2">北部方言は押し連鎖説を支持する</h2>
+          <p class="citation-title">Hilary Prichard (2014): <span lang="en">Northern dialect evidence for the chronology of the Great Vowel Shift</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>中英語の狭中母音の上昇と狭母音の二重母音化は、どちらが先か。</p></section>
+            <section class="group"><h3>資料・方法</h3><p><span lang="en">Survey of English Dialects</span> の北部方言データを地理的に比較。伝承と方言間拡散を区別して解釈。</p></section>
+          </div>
+          <section class="group exhibit">
+            <h3>後舌母音の地域差（解釈の模式図）</h3>
+            <p class="mini">先行する前舌化なし</p>
+            <div class="flow"><div class="diagram">/oː/ が上昇</div><span class="arrow" aria-label="すると">→</span><div class="diagram gold">/uː/ が二重母音化</div></div>
+            <p class="mini">先行する前舌化あり（北部の一部）</p>
+            <div class="flow"><div class="diagram">/oː/ が前舌化</div><span class="arrow" aria-label="すると">→</span><div class="diagram gold">MOUTH /uː/ が残存</div></div>
+            <p class="fine">境界地域の例外は後の方言間拡散で説明する。</p>
+          </section>
+        </div>
+        <p class="takeaway">意義：地域差を反証とみなす前に、連鎖の発生と拡散を分けて検討する。</p>
+        <footer class="ref"><p><cite lang="en">Journal of Linguistic Geography</cite> 2(2), 87–102. <a href="https://doi.org/10.1017/jlg.2014.9" target="_blank" rel="noopener noreferrer">doi:10.1017/jlg.2014.9</a></p><span class="page-no">02</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>Ribble–Humber線付近の後舌母音の地理的分布が押し連鎖説を支持する。母音クラスごとに2〜5語と少なく、現代方言の分布を根拠に歴史的順序を推定する研究である。GVS全体の統一性を確定するものではない。</p></details>
+  </section>
+
+  <!-- Slide 3 -->
+  <section class="slide-entry" id="slide-3" data-nav="Stenbrenden (2016)">
+    <article class="slide" aria-labelledby="heading-3">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-3">GVSの開始を13世紀半ばまで遡らせる</h2>
+          <p class="citation-title">Gjertrud F. Stenbrenden (2016): <span lang="en">Long-Vowel Shifts in English, c.1050–1700: Evidence from Spelling</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>従来GVS以前とされた変化とGVS本体は、時期的に切り離せるか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>中英語の非標準的な綴字を広く調査し、変化の年代、順序、地域分布を再構成。</p></section>
+          </div>
+          <section class="group exhibit">
+            <h3>綴字から推定する変化の年代</h3>
+            <div class="timeline" role="img" aria-label="11世紀から続く先行変化と13世紀半ばからのGVS構成変化が時間的に重なる模式図">
+              <div class="label">先行する変化</div><div class="track"><span class="earlier"></span></div>
+              <div class="label">GVS構成変化</div><div class="track"><span class="gvs"></span></div>
+              <div class="ticks"><span class="left">11世紀</span><span class="middle">13世紀半ば</span><span class="right">17世紀</span></div>
+            </div>
+            <p class="fine">期間は概略。先行変化とGVSは時間的に重なる。</p>
+            <p class="detail">ME /iː/ の二重母音化は13世紀後半には痕跡があり、/eː/ の上昇とほぼ同時期と推定。</p>
+          </section>
+        </div>
+        <p class="takeaway">意義：一つの押し・引き連鎖で全体を説明するより、長期的・複合的な変化として扱う。</p>
+        <footer class="ref"><p>Cambridge University Press, 2016（研究書）. <a href="https://doi.org/10.1017/CBO9781107295469" target="_blank" rel="noopener noreferrer">doi:10.1017/CBO9781107295469</a></p><span class="page-no">03</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>著者はGVSの構成変化を13世紀半ばからとし、より早い複数の長母音変化も含めるべきだと論じる。綴字は発音の間接証拠であり、書記習慣や逆綴字に注意が必要。年代図は概略で、個々の変化の完了年代を確定したものではない。</p><p>参照：<a href="https://doi.org/10.1017/CBO9781107295469.005" target="_blank" rel="noopener noreferrer">第5章</a>、<a href="https://doi.org/10.1017/CBO9781107295469.009" target="_blank" rel="noopener noreferrer">第9章（結論）</a></p></details>
+  </section>
+
+  <!-- Slide 4 -->
+  <section class="slide-entry" id="slide-4" data-nav="Mazarin (2020)">
+    <article class="slide" aria-labelledby="heading-4">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-4">母音体系をA〜Dの4段階で再構成</h2>
+          <p class="citation-title">André Mazarin (2020): <span lang="en">The developmental progression of English vowel systems, 1500–1800: Evidence from grammarians</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>個別の母音ではなく、ある時点の母音体系全体をどう復元できるか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>1547年以降、19世紀までの英国内外の文法家・正音学者の記述を比較。1586年のBellot資料を活用。</p></section>
+          </div>
+          <section class="group exhibit">
+            <h3>前舌長母音の相対的な高さで体系を類型化</h3>
+            <div class="flow four" aria-label="A、B、C、Dの4段階"><div class="diagram ipa">A</div><span class="arrow" aria-hidden="true">→</span><div class="diagram ipa">B</div><span class="arrow" aria-hidden="true">→</span><div class="diagram ipa">C</div><span class="arrow" aria-hidden="true">→</span><div class="diagram gold ipa">D</div></div>
+            <p class="mini">具体例：FACEの上昇</p>
+            <div class="flow three"><div class="diagram ipa">[æː]</div><span class="arrow">→</span><div class="diagram ipa">[ɛː]</div><span class="arrow">→</span><div class="diagram gold ipa">[eː]</div></div>
+            <p class="fine">主要変化の従来の年代観を概ね支持しつつ、MEAT音素の消失などを詳細化。</p>
+          </section>
+        </div>
+        <p class="takeaway">意義：複数の母音変化がまとまって進むという、体系単位の再構成を提示。</p>
+        <footer class="ref"><p><cite lang="en">Ampersand</cite> 7, 100058. <a href="https://doi.org/10.1016/j.amper.2020.100058" target="_blank" rel="noopener noreferrer">doi:10.1016/j.amper.2020.100058</a></p><span class="page-no">04</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>A〜Dは長前舌母音の相対的な高さに基づく母音体系の分類である。図は分類順を表し、各段階の音価一覧ではない。FACEはフランス語話者の文法家による表記から著者が示した変化の例。</p></details>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide-entry" id="slide-5" data-nav="Kreiselmeier (2025–26)">
+    <article class="slide" aria-labelledby="heading-5">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-5">構造的な統一性は上二段で強い</h2>
+          <p class="citation-title">Johannes Kreiselmeier（オンライン公開2025年、2026年号）: <span lang="en">Great Vowel Shift(s)? Diatopic variation and the problem of structural coherence in the Great Vowel Shift debate</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>北部・南部の変化の違いを踏まえると、どこまでGVSを一つの連鎖といえるか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>Prichard (2014) の分析とKolb (1966) の北部方言地図を手掛かりに、従来の諸説を再検討。</p></section>
+          </div>
+          <section class="group exhibit">
+            <h3>中英語の長母音体系と連鎖のまとまり</h3>
+            <div class="vowel-band"><strong>iː / eː　　 uː / oː</strong><span>狭・半狭母音には構造的な連動を認めやすい</span></div>
+            <div class="vowel-band low"><strong>ɛː　　 aː　　 ɔː</strong><span>半広・広母音には同程度の連動が見えにくい</span></div>
+          </section>
+        </div>
+        <p class="takeaway">意義：GVSの統一性を全体で一括判断せず、母音群ごとに評価する。</p>
+        <footer class="ref"><p><cite lang="en">Student Research in English Linguistics</cite> 1（オンライン2025、号年2026）. <a href="https://doi.org/10.5282/405tq277" target="_blank" rel="noopener noreferrer">doi:10.5282/405tq277</a></p><span class="page-no">05</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>先行研究の北部方言データを踏まえて整理した論考で、原データを新たに収集したものではない。掲載ページの日付は2025年10月24日、PDFは2026年 Issue 1と表記。学生研究誌に掲載された論文である。</p><p><a href="https://srel.ub.uni-muenchen.de/srel/article/view/6" target="_blank" rel="noopener noreferrer">掲載ページ</a></p></details>
+  </section>
+
+  <!-- Slide 6 -->
+  <section class="slide-entry" id="slide-6" data-nav="Stenbrenden (2025)">
+    <article class="slide" aria-labelledby="heading-6">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-6">GVSは音韻変化の理論を試す事例</h2>
+          <p class="citation-title">Gjertrud F. Stenbrenden (2025): <span lang="en">Phonological Change</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>長母音推移は何が変わった現象なのか。個々の音声実現と音韻体系の変化はどう関係するか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>音韻変化の理論を比較する概説章。GVSを事例に、各理論の説明力を検討。</p></section>
+          </div>
+          <section class="group exhibit levels">
+            <h3 style="text-align:left">理論が説明すべき二つの水準</h3>
+            <div class="diagram">音声的変化（実現）</div>
+            <p class="fine">母音の上昇、前舌化、二重母音化</p>
+            <div class="arrow">↓ どのようにつながるか</div>
+            <div class="diagram gold">音韻的変化（体系）</div>
+            <p class="fine">音素の対立・目録の再編</p>
+          </section>
+        </div>
+        <p class="takeaway">意義：音価の変化を列挙するだけではなく、音声変化が体系再編に至る条件を問う。</p>
+        <footer class="ref"><p><cite lang="en">The New Cambridge History of the English Language: Transmission, Change and Ideology</cite>, 198–223. <a href="https://doi.org/10.1017/9781009205870.010" target="_blank" rel="noopener noreferrer">doi:10.1017/9781009205870.010</a></p><span class="page-no">06</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>公開要旨に基づく要約で、各個別理論に対する著者の評価は断定していない。模式図は音声と音韻の関係という問題設定の可視化であり、確定した因果モデルではない。</p></details>
+  </section>
+
+  <!-- Slide 7 -->
+  <section class="slide-entry" id="slide-7" data-nav="Minkova (2025)">
+    <article class="slide" aria-labelledby="heading-7">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-7">英語音韻史を複数の要因から説明</h2>
+          <p class="citation-title">Donka Minkova (2025): <span lang="en">Historical Phonology</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>古英語から現代英語に至る音変化を、どのような要因で説明できるか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>英語音韻史の総説章。母音の綴字と音価の乖離を重視し、既存の研究を現在の変化モデルから更新。</p></section>
+          </div>
+          <section class="group exhibit matrix">
+            <h3>音変化のメカニズムと因果を検討する枠組み</h3>
+            <div class="grid2"><div class="diagram">音声的要因</div><div class="diagram">体系内部の要因</div><div class="diagram">言語接触</div><div class="diagram">社会文化的圧力</div></div>
+            <div class="diagram gold" style="margin-top:1.3em">現代英語の母音の綴字と音価の不一致</div>
+          </section>
+        </div>
+        <p class="takeaway">意義：GVSを英語音韻史全体に位置づけ、音声・体系・社会的な説明を接続する。</p>
+        <footer class="ref"><p><cite lang="en">The New Cambridge History of the English Language: Context, Contact and Development</cite>, 387–467. <a href="https://doi.org/10.1017/9781009205702.017" target="_blank" rel="noopener noreferrer">doi:10.1017/9781009205702.017</a></p><span class="page-no">07</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>章は母音量、ウムラウト、母音推移に加え、子音・韻律も対象とする。公開要旨に基づくため、GVSの特定の開始年や単一原因を立証したとは扱わない。</p></details>
+  </section>
+
+  <!-- Slide 8 -->
+  <section class="slide-entry" id="slide-8" data-nav="Nesbitt &amp; Lotven (2026)">
+    <article class="slide" aria-labelledby="heading-8">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-8">連鎖推移を研究する方法の広がり</h2>
+          <p class="citation-title">Monica Nesbitt &amp; Samson Lotven (2026): <span lang="en">Chain Shifts</span></p>
+        </header>
+        <div class="paper-body">
+          <div class="text-column">
+            <section class="group"><h3>研究課題</h3><p>相互に関係する音変化は、何が起点となり、どの順番で進むのか。</p></section>
+            <section class="group"><h3>資料・方法</h3><p>母音連鎖推移に関する最新の概説章。通時・共時研究を整理し、技術進歩による研究の展開を議論。</p></section>
+          </div>
+          <section class="group exhibit">
+            <h3>連鎖推移の仮説を評価する観点</h3>
+            <div class="grid2">
+              <div class="diagram" style="min-height:5em">起源・動機<br>何が変化を誘発するか</div>
+              <div class="diagram" style="min-height:5em">方向・順序<br>どの変化が先に起きるか</div>
+            </div>
+            <div class="research-application"><h4>研究への応用</h4><p>観察データとモデルを照合し、連鎖の成立条件を検討する余地。</p></div>
+          </section>
+        </div>
+        <p class="takeaway">意義：GVSに直接の実証を加える論文ではなく、今後の仮説検証に向けた理論的基盤。</p>
+        <footer class="ref"><p><cite lang="en">The Wiley Blackwell Companion to Diachronic and Historical Linguistics</cite>（2026-03-31公開）. <a href="https://doi.org/10.1002/9781119898023.wbcdl065" target="_blank" rel="noopener noreferrer">doi:10.1002/9781119898023.wbcdl065</a></p><span class="page-no">08</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足・研究の限界</summary><p>母音連鎖の一般理論を対象とし、英語以外にも現象があることを指摘する。公開要旨は技術的進歩に言及するが、GVSへのエージェントベースモデル適用を報告したものではない。「研究への応用」は本資料の示唆。</p></details>
+  </section>
+
+  <!-- Slide 9 -->
+  <section class="slide-entry" id="slide-9" data-nav="研究動向の総括">
+    <article class="slide summary" aria-labelledby="heading-9">
+      <div class="sheet">
+        <header class="paper-header">
+          <h2 id="heading-9">研究動向の総括：三つの未解決問題</h2>
+          <p class="citation-title">主要7文献を横断して、GVSの研究課題を整理する。</p>
+        </header>
+        <div class="paper-body">
+          <div class="summary-row"><div class="summary-label">構造的統一性</div><div class="summary-copy"><p>上二段は連鎖で説明できる可能性。下二段と全体については議論が続く。</p><p class="studies"><a href="#slide-2">Prichard 2014</a> / <a href="#slide-5">Kreiselmeier 2025–26</a></p></div></div>
+          <div class="summary-row"><div class="summary-label">年代・変化順序</div><div class="summary-copy"><p>13世紀からの開始説と、初期近代英語の体系を復元する研究を照合する。</p><p class="studies"><a href="#slide-3">Stenbrenden 2016</a> / <a href="#slide-4">Mazarin 2020</a></p></div></div>
+          <div class="summary-row"><div class="summary-label">発生メカニズム</div><div class="summary-copy"><p>体系内の連鎖、方言間拡散、音声学的要因を分けて説明する。</p><p class="studies"><a href="#slide-6">Stenbrenden 2025</a> / <a href="#slide-7">Minkova 2025</a> / <a href="#slide-8">Nesbitt &amp; Lotven 2026</a></p></div></div>
+        </div>
+        <p class="takeaway">今後の課題：歴史的綴字と方言地理の双方を使い、競合仮説の予測を比較する。</p>
+        <footer class="ref"><p>7文献からの横断的整理。文献の種類・入手範囲に差があり、個別結論の確定度は同一ではない。</p><span class="page-no">09</span></footer>
+      </div>
+    </article>
+    <details class="notes"><summary>補足</summary><p>これらの研究は完全に同じ仮説を支持していない。年代・資料・統一性の範囲を明示した比較が重要。今後の課題は本資料の総合的提案である。</p></details>
+  </section>
+  <div class="deck-progress toolbar" id="progressbar" role="progressbar" aria-label="スライドの進捗" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1"><span id="progress"></span></div>
+  <nav class="controls toolbar" aria-label="スライド操作">
+    <button class="control" id="prev" type="button" aria-label="前のスライド">← 前へ</button>
+    <div class="mid-nav">
+      <label class="page-indicator" id="count" for="slide-select" aria-live="polite">01 / 09</label>
+      <select id="slide-select" class="control slide-select" aria-label="スライドを選択"></select>
+    </div>
+    <button class="control primary" id="next" type="button" aria-label="次のスライド">次へ →</button>
+  </nav>
+  <div class="status" role="status" id="status"></div>
+  <noscript><p>JavaScriptが無効のため、全スライドを縦に表示しています。</p></noscript>
+</main>
+<script>
+/* ページ送り・個別URLの共有・全ページ表示。外部ライブラリ不要。
+   JSを無効にしても、各スライドとDOIリンクを閲覧できます。 */
+(() => {
+  'use strict';
+  const slides = Array.from(document.querySelectorAll('.slide-entry'));
+  const prev = document.getElementById('prev'), next = document.getElementById('next');
+  const select = document.getElementById('slide-select');
+  const count = document.getElementById('count'), progress = document.getElementById('progress');
+  const progressbar = document.getElementById('progressbar');
+  const mode = document.getElementById('mode'), share = document.getElementById('share');
+  const status = document.getElementById('status');
+  let current = 0, reading = false;
+  const pad = n => String(n).padStart(2,'0');
+
+  slides.forEach((s,i) => {
+    const option=document.createElement('option');
+    option.value=String(i);
+    option.textContent=pad(i+1)+' '+s.dataset.nav;
+    select.append(option);
+  });
+
+  function fromHash() {
+    const match=/^#slide-(\d+)$/.exec(location.hash);
+    return match && +match[1]>=1 && +match[1]<=slides.length ? +match[1]-1 : 0;
+  }
+  function show(index, {updateHash=true, scroll=true}={}) {
+    current=Math.min(Math.max(index,0),slides.length-1);
+    slides.forEach((s,i)=>s.classList.toggle('current',i===current));
+    count.textContent=pad(current+1)+' / '+pad(slides.length);
+    select.value=String(current);
+    prev.disabled=current===0;
+    next.disabled=current===slides.length-1;
+    progress.style.width=((current+1)/slides.length*100)+'%';
+    progressbar.setAttribute('aria-valuenow',String(current+1));
+    if (updateHash) {
+      const hash='#'+slides[current].id;
+      if(location.hash!==hash) history.pushState(null,'',hash);
+    }
+    if (scroll) {
+      if (reading) slides[current].scrollIntoView({block:'start'});
+      else window.scrollTo({top:0,behavior:'auto'});
+    }
+    status.textContent='';
+  }
+
+  function toggleReading() {
+    reading=!reading;
+    document.documentElement.classList.toggle('reading',reading);
+    mode.setAttribute('aria-pressed',String(reading));
+    mode.textContent=reading?'スライド表示':'全ページ表示';
+    // Keep the selected slide in view.
+    show(current,{updateHash:false,scroll:true});
+  }
+
+  async function copyLink() {
+    const url=new URL(location.href);
+    url.hash=slides[current].id;
+    try {
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(url.href);
+      status.textContent='現在のスライドのURLをコピーしました。';
+    } catch {
+      // Works on older browsers and local file URLs. Do not claim copy succeeded.
+      const field=document.createElement('input');
+      field.type='text'; field.value=url.href; field.readOnly=true;
+      field.style.width='100%'; field.setAttribute('aria-label','現在のスライドURL');
+      status.replaceChildren(document.createTextNode('このURLをコピーしてください：'),field);
+      field.focus(); field.select();
+    }
+  }
+
+  document.documentElement.classList.add('js');
+  show(fromHash(),{updateHash:false,scroll:false});
+  const followHash=()=>{if(/^#slide-\d+$/.test(location.hash)||!location.hash)show(fromHash(),{updateHash:false,scroll:true});};
+  window.addEventListener('hashchange',followHash);
+  window.addEventListener('popstate',followHash);
+  prev.addEventListener('click',()=>show(current-1));
+  next.addEventListener('click',()=>show(current+1));
+  select.addEventListener('change',()=>show(Number(select.value)));
+  mode.addEventListener('click',toggleReading);
+  share.addEventListener('click',copyLink);
+  document.getElementById('print').addEventListener('click',()=>window.print());
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href^="#slide-"]');
+    if(a){ const i=slides.findIndex(s=>'#'+s.id===a.getAttribute('href'));if(i>=0){e.preventDefault();show(i);} }
+  });
+  document.addEventListener('keydown',e=>{
+    if(reading||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.closest?.('input,select,textarea,button,a,summary,[contenteditable]'))return;
+    let i;
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')i=current+1;
+    else if(e.key==='ArrowLeft'||e.key==='PageUp')i=current-1;
+    else if(e.key==='Home')i=0;
+    else if(e.key==='End')i=slides.length-1;
+    else return;
+    e.preventDefault();show(i);
+  });
+})();
+</script>
+</body>
+</html>
