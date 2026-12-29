@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Great Vowel Shift Generator 利用マニュアル</title>
+<style>
+body{margin:0;background:#f6f9fa;color:#213440;font:1rem/1.75 system-ui,sans-serif}main{max-width:66rem;margin:auto;padding:2rem 1.2rem 3rem}h1,h2,h3{line-height:1.35}h2{margin-top:2rem;border-bottom:1px solid #c7d8df;padding-bottom:.3rem}a{color:#075f79}table{width:100%;border-collapse:collapse;background:white}th,td{border-bottom:1px solid #d8e3e7;padding:.45rem .6rem;text-align:left;vertical-align:top}thead{background:#e5eff2}code{color:#184e61;overflow-wrap:anywhere}@media(max-width:620px){table{font-size:.9rem}}
+</style>
+</head>
+<body><main><h1 id="great-vowel-shift-generator">Great Vowel Shift Generator 利用マニュアル</h1>
+<p>このアプリでは、話者が交流し、移動し、世代交代するなかで、母音の発音がどのように変わるかを観察できます。</p>
+<p><a href="../index.html">Webアプリを開く</a> · <a href="app-specification.html">技術仕様書</a></p>
+<h2 id="section">まず動かしてみる</h2>
+<ol>
+<li>WebアプリのHTMLをブラウザで開きます。NetLogo Desktop用の参照モデルは本公開サイトでは配布していません。</li>
+<li>「初期化」を押します。1400年の地図に200人の話者が配置されます。</li>
+<li>「1 ステップ」を押すと、既定では1年進みます。「実行 / 停止」で連続実行し、もう一度押すと止まります。</li>
+<li>条件を変えるときは実行を止め、値を変更してから「初期化」を押します。初期化すると、その実行の履歴はリセットされます。必要な結果は先にCSVへ保存してください。</li>
+</ol>
+<h3 id="section-1">連続実行の速さを変える</h3>
+<p>Web版の <strong>Model Speed</strong> スライダーで、「実行 / 停止」を押したときの進み方を調節できます。実行中でも変更できます。</p>
+<ul>
+<li><strong>左へ動かす</strong>と、ステップの間隔が長くなり、話者の移動や母音の変化を追いやすくなります。</li>
+<li><strong>右へ動かす</strong>と、ステップが速く進みます。地図やグラフの描画を間引くため、画面上では年や tick が飛んで見えることがあります。</li>
+<li><strong>中央に戻す</strong>と、標準の速さに戻ります。1回ずつ進めたいときは、連続実行を止めて「1 ステップ」を押します。</li>
+</ul>
+<p>Model Speed を変えても、1 tick が表す期間は変わりません。既定では1 tick＝1年です。月や日で進めたいときは、画面下部の「1 tick の単位」を変更し、「初期化」を押します。</p>
+<h2 id="section-2">画面の読み方</h2>
+<table>
+<thead>
+<tr>
+<th>見たいこと</th>
+<th>使う表示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>発音が地理的にどう広がるか</td>
+<td>地図。「観測する母音」を選び、「地図に反映」を押すと、その母音で色分けされる。濃いほど開口度が大きい</td>
+</tr>
+<tr>
+<td>母音がどの方向へ動いたか</td>
+<td>「母音重心の軌跡」。重心は全話者の発音の平均位置。色付きの線がこれまでの軌跡、◇が現在位置</td>
+</tr>
+<tr>
+<td>発音が揃ってきたか</td>
+<td>「母音の分散」。同じ母音の発音が話者間でどれだけばらつくかを示す</td>
+</tr>
+<tr>
+<td>起点地域とその他の発音の違い</td>
+<td>地域別の重心欄。「観測する母音」で対象を切り替える。初期配置または出生時の地域で比較する</td>
+</tr>
+<tr>
+<td>人口がどう変わったか</td>
+<td>人口動態欄の現在人口・出生・死亡・平均年齢。移住者と一時訪問者は別の欄で表示</td>
+</tr>
+</tbody>
+</table>
+<p>「母音空間の表示」で「母音四角形」または「六面体」を選び、「表示を反映」を押します。四角形では左が前舌、右が後舌、上が口を狭く開く母音、下が広く開く母音です。六面体では手前ほど円唇、奥ほど非円唇です。凡例は /i e ɛ a ɔ o u/。曲線が短い、または重なって見えるときは、数ステップ進めて変化を確認してください。</p>
+<h2 id="section-3">設定を変えて比べる</h2>
+<p><strong>地域差を試す。</strong> 画面下部の「初期摂動と地域差の起点」で北部イングランドまたはロンドン圏を選びます。各母音の「起点地域差」はその地域に初期配置された話者にだけ加わります。たとえば /ɛ/ の「起点地域差：開口度」を +0.05 にすると、その地域の /ɛ/ が少し開いた状態から始まります。「基本座標」は全地域の基準となる位置です。「非英語補正」は「非英語の接触入力の割合」を0より大きくしたときに、合成参照発音へ反映されます。</p>
+<p><strong>接触や移動を試す。</strong> 接触範囲と引力は周囲の発音の影響、斥力は同じ話者における母音同士の間隔に関わります。静止閾値を高くすると弱い力では発音が変わりにくくなります。日常移動距離は近くを動く距離、移住確率は別の街へ居住地を移す確率です。人口動態はオンが既定で、年代設定に応じて出生確率と寿命の設定が変わります。「適用値」の欄で現在の値を確認できます。</p>
+<p><strong>同じ出発条件で比べる。</strong> 乱数シードと実行したステップ数を揃え、一度に変える設定は1つにします。たとえば静止閾値0.01を対照に、別の実行で0.005に変更します。両方のCSVを保存すると比較できます。</p>
+<h2 id="section-4">結果を保存する</h2>
+<ul>
+<li><strong>実験結果を CSV 保存</strong>。全体と起点地域別の母音重心、分散、人口の経過と、初期化時に適用された設定・シードが入ります。</li>
+<li><strong>街別の母音重心を CSV 保存</strong>。街ごとの居住人口、7母音の重心、移住の転入・転出が入ります。設定も一緒に残したい場合は、同じ実行の全体CSVも保存します。</li>
+</ul>
+<p>Web版ではブラウザからCSVを保存します。見つからない場合はブラウザのダウンロード一覧をご確認ください。日本語や /ɛ/ などが文字化けした場合は、表計算ソフトで文字コードにUTF-8を指定して読み込みます。</p>
+</main></body></html>
