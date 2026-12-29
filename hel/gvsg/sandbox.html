@@ -1,0 +1,122 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GVSG ｜ 大母音推移シミュレーター</title>
+<script id="model">
+const version="0.1.0-html", symbols=["i","e","ɛ","a","ɔ","o","u"], clip=x=>Math.min(1,Math.max(0,x))
+function create(p){
+ let seed=p.seed>>>0,rand=()=> (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296
+ let base=p.mode==1?[.4,.5,.85].map(x=>[x,.5,.5]):p.mode==2?[[.5,.5,.5]]:[[0,1,0],[.33,1,0],[.67,1,0],[1,.5,0],[.67,0,1],[.33,0,1],[0,0,1]]
+ let people=Array.from({length:p.n},()=>({x:rand(),y:rand(),v:base.map(v=>v.map(x=>clip(x+(2*rand()-1)*p.spread)))}))
+ let links=people.map(a=>people.flatMap(b=>{
+ let d=(a.x-b.x)**2+(a.y-b.y)**2
+ return a!==b&&d<=p.radius**2?[[b,1/(d+1e-6)]]:[]}))
+ function step(){
+ let next=people.map(({v},i)=>v.map((a,k)=>{
+ let f=[0,0,0],sum=0
+ for(let [b,w] of links[i]){sum+=w;for(let j=0;j<3;j++)f[j]+=w*(b.v[k][j]-a[j])}
+ for(let j=0;j<3;j++)f[j]*=p.alpha/(sum||1)
+ for(let b of v){
+ let d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])
+ if(d<p.delta)for(let j=0;j<3;j++)f[j]+=p.beta*(p.delta-d)*(a[j]-b[j])/(d+.001)
+ }
+ return Math.hypot(...f)<=p.s?a:a.map((x,j)=>clip(x+.2*(1-p.q)*f[j]))
+ }))
+ people.forEach((a,i)=>a.v=next[i])
+ }
+ return {people,step}
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f4f3;color:#172f32;font:14px system-ui,"Yu Gothic UI",sans-serif}header,nav,.row,label{display:flex;align-items:center;justify-content:space-between;gap:10px}header{background:#12373b;color:white;padding:18px 4%}strong{letter-spacing:3px;font-size:21px}small,output{font:13px monospace}main{max-width:1450px;margin:auto;padding:22px 3%}nav{flex-wrap:wrap;margin-bottom:18px}button,select,input{font:inherit;color:inherit;accent-color:#08796e}button,select,#seed{padding:9px 13px;border:1px solid #ccd7d5;border-radius:8px;background:white}button{cursor:pointer;font-weight:600}button:hover{border-color:#008674}#run{background:#007568;color:white;min-width:105px}section{display:grid;grid-template-columns:246px 1fr 1fr;gap:16px;align-items:start}article,aside{background:white;border:1px solid #dae2df;border-radius:14px;padding:18px;min-width:0}aside{grid-row:span 2}h2{font-size:16px;margin:0}p{color:#587075;font-size:13px;line-height:1.65;margin:8px 0}input[type=range]{width:100%;margin:4px 0 12px}#seed{width:117px}output{color:#006d63}canvas{width:100%;display:block}#stats{grid-column:2/-1}table{width:100%;text-align:right;font:14px monospace;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #edf1ef}th{font:12px system-ui;color:#567}td:first-child,th:first-child{text-align:left}#tick{font:bold 19px monospace;color:#06685d}.key{height:9px;width:9px;display:inline-block;border-radius:50%;margin-right:8px}#scale{height:7px;background:linear-gradient(90deg,hsl(210 70% 45%),hsl(120 70% 45%),hsl(30 70% 45%));border-radius:5px}.row{flex-wrap:wrap}#controls{margin:15px 0 0}#status{color:#607573}
+@media(max-width:930px){section{grid-template-columns:1fr 1fr}aside,#stats{grid-column:1/-1}#controls{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}}@media(max-width:630px){section{display:block}article,aside{margin-bottom:12px}header small{display:none}button,select{padding:8px}td,th{padding:5px 2px;font-size:12px}}
+</style>
+<header><div><strong>GVSG</strong>　大母音推移シミュレーター</div><small>GREAT VOWEL SHIFT GENERATOR　/　0.1.0</small></header>
+<main><nav><select id="mode" aria-label="実験"><option value="3">Sandbox　7母音の相互作用</option><option value="1">PoC-1　3母音の斥力</option><option value="2">PoC-2　1母音の伝播</option></select>
+<div class="row"><span id="status"></span><span id="tick"></span></div>
+<div class="row"><button id="run">▶ 実行</button><button id="step">1ステップ</button><button id="reset">リセット</button></div></nav>
+<section><aside><h2>実験条件</h2><p>条件を変えると初期状態に戻ります。</p><div id="controls"></div><label>乱数シード<input id="seed" type="number" min="0" max="4294967295" value="42"></label>
+<p>時間刻み 0.2 ・ 同期更新<br>ノイズなし ・ 非周期境界</p>
+<div class="row"><button id="save">実験 JSON</button><button id="csv">統計 CSV</button></div></aside>
+<article><div class="row"><h2>話者マップ</h2><select id="focusV" aria-label="表示母音"></select></div><canvas id="map" width="760" height="560"></canvas><div id="scale"></div><p class="row"><span>閉じる　0</span>開口度 h<span>1　開く</span></p></article>
+<article><div class="row"><h2>母音空間</h2><select id="axis" aria-label="横軸"><option value="1">前舌性 b</option><option value="2">円唇性 r</option></select></div><canvas id="space" width="760" height="560"></canvas><p>● 現在の重心　○ 初期位置　線は重心の軌跡</p></article>
+<article id="stats"><div class="row"><h2>母音別の統計</h2><span id="distance"></span></div><table><thead><tr><th>母音</th><th>開口度</th><th>前舌性</th><th>円唇性</th><th>分散</th><th>移動量</th></tr></thead><tbody id="rows"></tbody></table><p>分散は重心からの二乗距離の平均、移動量は初期重心からの直線距離です。</p></article></section>
+<p>探索用の仮説モデルです。初期値は仮定で、1 tick と歴史上の年数に対応関係はありません。JSONには全話者の現在値、CSVには各 tick の統計と条件を保存します。</p></main>
+<script>
+const $=id=>document.getElementById(id),colors=['#006bbe','#048779','#a45603','#ce4052','#8655bd','#246879','#bc387c']
+let p,m,names,historyData,timer,initial
+const fields=[
+ ['n','話者数',100,1000,10,240],['radius','接触半径',0,1.5,.01,.13],['alpha','社会的引力 α',0,2,.01,.65],['beta','斥力 β',0,2,.01,.6],['delta','斥力の閾値 δ',0,1,.01,.36],['s','静止閾値 s',0,.1,.001,.002],['q','抵抗 q',0,1,.01,.15],['spread','初期個体差',0,.5,.01,.12]]
+function configure(){
+ let mode=+$('mode').value
+ let defaults=mode===1?{n:1,radius:0,alpha:0,delta:.25,s:0,q:0,spread:0}:mode===2?{n:40,beta:0,delta:0,s:0,q:0,radius:.3,spread:.3}:{}
+ $('controls').innerHTML=fields.map(([id,title,min,max,step,value])=>{
+ if(id==='n'&&mode!==3){min=mode===1?1:2;max=100;step=1}
+ let disabled=mode===1&&!['beta','delta'].includes(id)||mode===2&&['beta','delta','q','s'].includes(id)
+ return '<div><label for="'+id+'">'+title+'<output id="out'+id+'"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+(defaults[id]??value)+'" '+(disabled?'disabled':'')+'></div>'
+ }).join('')
+ names=mode===1?['A','B','C']:mode===2?['V']:symbols
+ $('focusV').innerHTML=names.map((x,i)=>'<option value="'+i+'">/'+x+'/</option>').join('')
+ reset()
+}
+function stop(){clearInterval(timer);timer=null;$('run').textContent='▶ 実行';$('status').textContent='停止中'}
+function reset(){
+ stop()
+ p={mode:+$('mode').value,seed:+$('seed').value>>>0}
+ for(let [id] of fields)$('out'+id).value=p[id]=+$(id).value
+ m=create(p);historyData=[];initial=structuredClone(m.people);observe()
+}
+const dist=(a,b)=>Math.hypot(...a.map((x,j)=>x-b[j]))
+function observe(){
+ let data=names.map((name,k)=>{
+ let v=m.people.map(a=>a.v[k]),mean=[0,1,2].map(j=>v.reduce((s,a)=>s+a[j],0)/p.n)
+ return {name,mean,variance:v.reduce((s,a)=>s+dist(a,mean)**2,0)/p.n,shift:dist(mean,historyData[0]?.data[k].mean||mean)}
+ })
+ let min=null
+ data.forEach((a,i)=>data.slice(0,i).forEach(b=>min=Math.min(min??Infinity,dist(a.mean,b.mean))))
+ historyData.push({tick:historyData.length,data,min})
+ $('tick').textContent='tick '+(historyData.length-1)
+ $('distance').textContent=min===null?'':'重心間の最短距離　'+min.toFixed(4)
+ $('rows').innerHTML=data.map(({name,mean,variance,shift},i)=>'<tr><td><i class="key" style="background:'+colors[i]+'"></i>/'+name+'/</td>'+[...mean,variance,shift].map(x=>'<td>'+x.toFixed(4)+'</td>').join('')+'</tr>').join('')
+ draw()
+}
+function draw(){
+ let axis=+$('axis').value,k=+$('focusV').value
+ for(let id of ['map','space']){
+ let c=$(id).getContext('2d'),geo=id==='map'
+ c.clearRect(0,0,760,560);c.fillStyle='#f5f8f7';c.fillRect(60,38,640,460)
+ c.strokeStyle='#d6e2e0';c.lineWidth=1;c.font='21px system-ui';c.textAlign='center'
+ for(let i=0;i<=4;i++){
+ let x=60+i*160,y=38+i*115
+ c.beginPath();c.moveTo(x,38);c.lineTo(x,498);c.moveTo(60,y);c.lineTo(700,y);c.stroke()
+ c.fillStyle='#546c71';c.fillText(i/4,29,y+7);c.fillText(!geo&&axis===1?1-i/4:i/4,x,531)
+ }
+ function dot(x,y,r,color,ring=false){c.beginPath();c.arc(x,y,r,0,7);c.fillStyle=ring?'white':color;c.fill();c.strokeStyle=ring?color:'white';c.lineWidth=ring?4:1;c.stroke()}
+ if(geo){for(let a of m.people)dot(60+640*a.x,38+460*a.y,p.n>500?7:11,'hsl('+(210-180*a.v[k][0])+' 70% 45%)');continue}
+ c.fillText('開口度 h ↓',106,23)
+ let pos=v=>[60+640*(axis===1?1-v[1]:v[2]),38+460*v[0]]
+ for(let a of m.people) a.v.forEach((v,i)=>{let [x,y]=pos(v);c.fillStyle=colors[i]+'30';c.fillRect(x-3,y-3,6,6)})
+ names.forEach((name,i)=>{
+ let point=t=>pos(t.data[i].mean),color=colors[i]
+ c.strokeStyle=color;c.lineWidth=5;c.beginPath()
+ for(let j=0;j<historyData.length;j+=Math.ceil(historyData.length/800))c.lineTo(...point(historyData[j]))
+ let [x,y]=point(historyData.at(-1));c.lineTo(x,y);c.stroke()
+ dot(...point(historyData[0]),19,color,true);dot(x,y,15,color)
+ c.font='bold 25px system-ui';c.fillStyle=color;c.fillText(name,x+(x>380?-32:32),y+8)
+ })
+ }
+}
+function advance(){m.step();observe()}
+$('run').onclick=()=>{if(timer)return stop();$('run').textContent='Ⅱ 停止';$('status').textContent='実行中';timer=setInterval(advance,100)}
+$('step').onclick=()=>{stop();advance()}
+$('reset').onclick=reset;$('controls').oninput=reset;$('mode').onchange=configure
+$('seed').onchange=()=>{$('seed').value=+$('seed').value>>>0;reset()}
+$('axis').onchange=$('focusV').onchange=draw
+function save(ext,content){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:ext==='csv'?'text/csv;charset=utf-8':'application/json'}));a.download='GVSG-'+p.seed+'-'+(historyData.length-1)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+const constants={version,dt:.2,epsilon:.001,noise:0}
+$('save').onclick=()=>save('json',JSON.stringify({...constants,...p,initial,people:m.people,history:historyData}))
+$('csv').onclick=()=>{
+ let params={...constants,...p}
+ save('csv','\ufeff'+[[...Object.keys(params),'tick','vowel','h','b','r','variance','shift','minDistance'],...historyData.flatMap(t=>t.data.map(d=>[...Object.values(params),t.tick,d.name,...d.mean,d.variance,d.shift,t.min]))].map(r=>r.join(',')).join('\r\n'))
+}
+configure()
+</script></html>

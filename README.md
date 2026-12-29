@@ -5,7 +5,7 @@
 - 総合トップ: https://liming-0.github.io/
 - 英語史研究ポータル: https://liming-0.github.io/hel/
 - 大母音推移の研究動向: https://liming-0.github.io/hel/slides/gvs-research-slides/
-- GVSG: https://liming-0.github.io/hel/gvsg/ （ブラウザ実行版の準備中）
+- GVSG: https://liming-0.github.io/hel/gvsg/ （ブラウザ実行版）
 - note: https://note.com/liming_0/m/m7b6d4672670a
 
 ## ローカルで確認
