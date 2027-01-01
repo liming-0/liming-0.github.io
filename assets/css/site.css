@@ -82,3 +82,14 @@ nav a[aria-current="page"], nav a:hover { color: var(--gold-deep); text-decorati
   .card-grid { grid-template-columns: 1fr; }
   .card { min-height: 0; }
 }
+
+/* Cover images in the HEL portal cards. Preserve the full artwork. */
+.card-with-cover .card-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: contain;
+  background: #26394b;
+  margin: 0 0 1rem;
+  border: 1px solid var(--line);
+}
