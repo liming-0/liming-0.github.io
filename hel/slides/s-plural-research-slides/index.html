@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="英語の s-複数形の一般化：堀田隆一の研究と2020～2026年の研究動向。">
+<title>s-複数形の歴史と研究動向 | 英語史研究ポータル</title>
+<style>
+:root{--ink:#213348;--muted:#526171;--gold:#c48a24;--gold-light:#f4e7c7;--teal:#286d75;--paper:#fffdf8;--line:#d9d9ce;--page:#eeeae2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--page);font-family:"Noto Sans JP","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.5}
+a{color:#235d79;text-underline-offset:.17em}
+a:hover{color:#9b630b}
+a:focus-visible,button:focus-visible{outline:3px solid #c48a24;outline-offset:3px}
+header.top{max-width:1280px;margin:auto;padding:17px 25px;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:14px}
+header.top a{font-weight:700;text-decoration:none}
+nav{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+main{max-width:1280px;margin:0 auto;padding:0 24px 32px;display:flex;flex-direction:column;gap:28px}
+.slide{width:100%;height:auto;min-height:min(693px, calc(56.25vw - 27px));flex:none;background:var(--paper);border:1px solid #d7d3c6;border-top:6px solid var(--gold);padding:clamp(20px,2.55vw,34px);display:flex;flex-direction:column;gap:clamp(12px,1.25vw,16px);box-shadow:0 8px 24px #23314010;scroll-margin-top:12px}
+.slide > *{flex-shrink:0}
+.slide-head{display:flex;justify-content:space-between;align-items:start;gap:20px}
+.eyebrow{color:var(--teal);font-weight:700;font-size:clamp(12px,1.25vw,16px);letter-spacing:.07em;margin-bottom:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-size:clamp(24px,3.1vw,40px);line-height:1.24;font-weight:800;letter-spacing:-.035em}
+h3{font-size:clamp(17px,1.8vw,23px);line-height:1.35;margin-bottom:7px}
+.sub{font-size:clamp(14px,1.45vw,19px);color:var(--muted);margin-top:7px}
+.num{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.timeline:before{content:"";position:absolute;left:4px;right:4px;top:12px;height:2px;background:var(--line)}
+.epoch{position:relative;padding:26px 12px 0 0;font-size:clamp(12px,1.25vw,16px)}
+.epoch:before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--teal);border:2px solid var(--paper)}
+.epoch:last-child:before{background:var(--gold)}
+.epoch b{display:block;font-size:clamp(15px,1.6vw,20px);margin-bottom:2px}
+.epoch small{display:block;color:var(--muted);font-size:.9em}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.5vw,48px)}
+.panel{min-width:0;border-top:1px solid var(--line);padding-top:12px}
+.origin{display:flex;justify-content:flex-start;align-items:center;gap:12px;margin:8px 0 12px}
+.morpheme{display:flex;flex-direction:column;align-items:center;background:#ecf2ef;padding:5px 13px;min-width:90px}
+.morpheme b{font-family:Georgia,serif;font-size:clamp(24px,2.5vw,34px);line-height:1.15}
+.morpheme span{font-size:12px;color:var(--muted)}
+.arr{color:var(--teal);font-size:26px}
+dl{margin:0}
+.item{display:grid;grid-template-columns:104px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid #e6e4d9;font-size:clamp(13px,1.31vw,17px);line-height:1.5}
+.item:last-child{border:0}
+dt{font-weight:750;color:var(--teal)}
+dd{margin:0}
+.statement{background:#f3ead5;border-left:4px solid var(--gold);padding:10px 15px;font-size:clamp(13px,1.42vw,18px);line-height:1.5}
+.statement strong{color:#775310}
+.sources{margin-top:auto;color:var(--muted);font-size:clamp(11px,1.03vw,13px);line-height:1.55;border-top:1px solid var(--line);padding-top:8px}
+.sources a{white-space:normal}
+.sources em{font-style:italic}
+.researchgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,3.2vw,44px)}
+.study{font-size:clamp(13px,1.35vw,17px);line-height:1.55}
+.study-name{font-weight:800;color:var(--teal);font-size:clamp(16px,1.75vw,22px);margin-bottom:3px}
+.study + .study{margin-top:10px}
+.tag{display:inline-block;font-size:12px;color:#5c4b2a;background:var(--gold-light);padding:1px 7px;margin-left:5px;vertical-align:middle;font-weight:700}
+.barlabel{font-size:clamp(12px,1.2vw,15px);color:var(--muted);margin:9px 0 5px}
+.bar{display:flex;border-radius:3px;overflow:hidden;width:100%;height:36px;font-weight:750;font-size:clamp(12px,1.3vw,16px);font-variant-numeric:tabular-nums;line-height:1.1}
+.bar-s{background:var(--teal);color:#fff;width:70.9%;display:flex;align-items:center;justify-content:center}
+.bar-n{background:#e0b867;color:#3a2b11;width:29.1%;display:flex;align-items:center;justify-content:center}
+.bar-legend{display:flex;justify-content:space-between;font-size:clamp(11px,1.1vw,14px);margin-top:5px;color:var(--muted)}
+.note{font-size:clamp(12px,1.13vw,15px);color:var(--muted);margin-top:5px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.related article{font-size:clamp(12px,1.2vw,15px);line-height:1.5;border-right:1px solid var(--line);padding-right:12px}
+.related article:last-child{border:0;padding-right:0}
+.related b{display:block;margin-bottom:4px;color:var(--teal);font-size:clamp(14px,1.35vw,17px)}
+footer.site{position:static;clear:both;max-width:1280px;margin:0 auto;padding:16px 24px 28px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+@media(max-width:1050px){.slide{aspect-ratio:auto;min-height:0}.slide-head{gap:8px}}
+@media(max-width:720px){header.top{flex-direction:column;align-items:flex-start;padding:12px 16px;gap:8px}main{padding:0 12px 24px;gap:16px}.slide{padding:18px;gap:18px}.content-grid,.researchgrid,.related{grid-template-columns:1fr;gap:16px}.timeline{grid-template-columns:1fr 1fr;gap:12px}.timeline:before{display:none}.epoch{padding:7px 0 7px 18px;border-left:2px solid var(--line)}.epoch:before{left:-8px;top:10px}.related article{border:0;padding:0}.item{grid-template-columns:88px 1fr}.origin{gap:6px}.morpheme{min-width:0;flex:1;padding:5px 7px}.sources{font-size:12px}.num{font-size:12px}}
+@media print{@page{size:13.333in 7.5in;margin:0}body{background:white}header.top,footer.site{display:none}main{display:block;padding:0;max-width:none}.slide{width:100%;min-height:7.5in;height:auto;aspect-ratio:auto;box-shadow:none;border:0;border-top:5px solid var(--gold);break-inside:avoid;break-after:page;padding:2.5vw;font-size:1vw;gap:1vw;print-color-adjust:exact;-webkit-print-color-adjust:exact}.slide:last-child{break-after:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 研究別スライド */
+.detail .slide-head > div{min-width:0}
+.detail h2{font-size:clamp(23px,2.9vw,37px)}
+.detail .sub{font-size:clamp(13px,1.35vw,17px)}
+.detail .meta{font-size:clamp(12px,1.18vw,15px);color:var(--muted);line-height:1.55}
+.detail .content-grid{align-items:start;gap:clamp(20px,3.2vw,42px)}
+.detail .panel{padding-top:14px}
+.detail .panel p,.detail .panel li{font-size:clamp(14px,1.44vw,18px);line-height:1.55}
+.detail .panel p+p{margin-top:9px}
+.detail ul{padding-left:1.3em;margin:6px 0 0;display:grid;gap:8px}
+.detail .exhibit{border-top:1px solid var(--line);padding-top:12px}
+.detail .exhibit h3{margin-bottom:10px}
+.detail .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.role{border-left:3px solid var(--teal);background:#edf2ef;padding:12px 14px;min-width:0}
+.role b{display:block;color:var(--teal);font-size:clamp(15px,1.65vw,21px);margin-bottom:4px}
+.role p{font-size:clamp(13px,1.32vw,17px);line-height:1.5}
+.detail .statement{margin-top:auto}
+.detail .sources{margin-top:0}
+.detail .compare{border-collapse:collapse;width:100%;font-size:clamp(13px,1.35vw,17px);line-height:1.5}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.compare th{background:#edf2ef;color:var(--teal);font-weight:750}
+.compare td:first-child{font-weight:750}
+.compare tr:last-child td{border-bottom:0}
+.detail .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{border-top:3px solid var(--teal);padding:10px 0}
+.stat b{display:block;font-size:clamp(25px,3vw,39px);color:var(--teal);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:clamp(12px,1.3vw,16px);margin-top:5px}
+.detail .bar{height:42px}
+.contents-nav{max-width:1232px;margin:0 auto 15px;padding:0 24px;font-size:14px}
+.contents-nav summary{cursor:pointer;color:var(--teal);font-weight:750}
+.contents-nav ol{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 30px;padding-left:24px;margin:10px 0}
+.contents-nav a{color:var(--ink)}
+.detail-link{font-size:12px;font-weight:600;margin-left:8px;white-space:nowrap}
+@media (max-width:720px){.detail .roles,.detail .stats,.contents-nav ol{grid-template-columns:1fr}.compare th,.compare td{padding:7px 4px}.detail .panel p,.detail .panel li{font-size:15px}.contents-nav{padding:0 16px}.detail .statement{margin-top:0}}
+@media print{.contents-nav{display:none}.detail .slide-head,.detail .content-grid,.detail .exhibit,.detail .statement,.detail .sources{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top"><a href="../../">← 英語史研究ポータル</a><nav aria-label="スライド内ナビゲーション"><a href="#hotta">堀田隆一の研究</a><a href="#recent">近年の研究動向</a></nav></header>
+<details class="contents-nav"><summary>研究別スライドの目次（全10枚）</summary><ol><li><a href="#hotta">堀田隆一の研究</a></li><li><a href="#recent">近年の研究動向（総括）</a></li><li><a href="#baechler-2020">Baechler (2020)</a></li><li><a href="#emonds-2020">Emonds (2020)</a></li><li><a href="#rodriguez-2022">Rodríguez Ledesma (2022)</a></li><li><a href="#rodriguez-2024">Rodríguez Ledesma (2024)</a></li><li><a href="#rodriguez-2025">Rodríguez Ledesma (2025)</a></li><li><a href="#salas-2025">Salas García (2025)</a></li><li><a href="#adamczyk-2025">Adamczyk (2025)</a></li><li><a href="#vanbaalen-2026">van Baalen (2026)</a></li></ol></details>
+<main>
+<section class="slide" id="hotta" aria-labelledby="hotta-title">
+<div class="slide-head"><div><div class="eyebrow">英語の s-複数形の歴史</div><h1 id="hotta-title">堀田隆一の研究：なぜ -s が一般化したのか</h1><p class="sub">古英語の一屈折型が、他の名詞クラスへ拡張して生産的な複数標識となった。</p></div><span class="num">1 / 10</span></div>
+<div class="timeline" aria-label="s複数形の歴史的拡大の概略">
+<div class="epoch"><b>古英語後期</b>北部・東部で拡張<small>南部には多様な語尾が残存</small></div>
+<div class="epoch"><b>1200年頃</b>北部・北中部で優勢<small>南部では -en も拡大</small></div>
+<div class="epoch"><b>13～14世紀</b>中部から南部へ普及<small>中英語末には主流に</small></div>
+<div class="epoch"><b>1476年以降</b>活版印刷の導入<small>一般化より後の標準化</small></div>
+</div>
+<div class="content-grid">
+<section class="panel"><h3>英語内部の形態論的変化</h3>
+<div class="origin" aria-label="古英語asから中英語esを経て現代英語sへ"><div class="morpheme"><b>-as</b><span>古英語</span></div><span class="arr" aria-hidden="true">→</span><div class="morpheme"><b>-es</b><span>中英語</span></div><span class="arr" aria-hidden="true">→</span><div class="morpheme"><b>-s</b><span>現代英語</span></div></div>
+<dl><div class="item"><dt>類推・頻度</dt><dd>a 語幹男性名詞の主・対格複数から他の屈折型へ拡張。</dd></div>
+<div class="item"><dt>音声的卓越性</dt><dd>無強勢語尾が弱化する中、摩擦音 /s/ の知覚しやすさ・保持されやすさが有利な条件となり得る。</dd></div></dl>
+</section>
+<section class="panel"><h3>言語接触・伝播・標準化の役割</h3>
+<dl><div class="item"><dt>古ノルド語</dt><dd>屈折の水平化を促進した可能性。ただし -s の選択や南方への伝播を単独では説明しない。</dd></div>
+<div class="item"><dt>フランス語</dt><dd>堀田は影響説に否定的。征服以前からの拡張、北部先行、属格 -s の拡大、古仏語の格体系などが反証。</dd></div>
+<div class="item"><dt>活版印刷</dt><dd>一般化後の書記形式の固定化を支えた可能性。主要因とは考えにくい。</dd></div></dl>
+</section>
+</div>
+<div class="statement"><strong>残る問い：</strong>北部で変化が先行した要因と、南部で革新的な形式が受容された要因は同じとは限らない。</div>
+<div class="sources">主な出典：Hotta, R. (2009), <em>The Development of the Nominal Plural Forms in Early Middle English</em>, ひつじ書房。hellog <a href="https://helhoard.com/2011-11-29-1.html">#946 歴史の概要</a> / <a href="https://helhoard.com/2012-09-26-1.html">#1248 音声的卓越性</a> / <a href="https://helhoard.com/2015-10-09-1.html">#2356 フランス語影響説</a> / <a href="https://helhoard.com/2011-11-24-1.html">#941 南北伝播</a>。古ノルド語・印刷の位置づけは一般的知見を補った整理。年代は概略。</div>
+</section>
+<section class="slide" id="recent" aria-labelledby="recent-title">
+<div class="slide-head"><div><div class="eyebrow">英語の s-複数形の歴史</div><h2 id="recent-title">近年の研究動向：南北差の実証と起源の再検討</h2><p class="sub">2020～2026年の主要研究。北部の先行に加え、南部資料の類推と書記規範を検討する。</p></div><span class="num">2 / 10</span></div>
+<div class="researchgrid">
+<section class="panel"><h3>直接的研究：北部の先行</h3>
+<div class="study"><div class="study-name"><a href="https://www.cambridge.org/core/journals/english-language-and-linguistics/article/changes-in-progress-in-late-northumbrian-the-extension-of-s-as-genitive-and-plural-marker/5BF4EC0EAD99F138619E0BD40B95A71E">Rodríguez Ledesma (2022)</a><a class="detail-link" href="#rodriguez-2022">詳細</a></div><p>10世紀のリンディスファーン福音書・ダラム祈祷書の語間注釈を分析。属格単数 -es は広く拡張していた一方、複数 -as の拡張はまだ初期段階であったことを実証。</p></div>
+<div class="study"><div class="study-name"><a href="https://www.researchgate.net/publication/352837650_The_Scandinavian_Source_of_Middle_English_Inflections">Emonds (2020)</a><a class="detail-link" href="#emonds-2020">詳細</a><span class="tag">対立仮説</span></div><p>現代英語の複数接辞の基底形 /z/ を根拠に、北ゲルマン語起源を提唱。古ノルド語による変化促進説とは別の、少数説である。</p></div>
+</section>
+<section class="panel"><h3>直接的研究：南部の再評価</h3>
+<div class="study"><div class="study-name"><a href="https://idus.us.es/server/api/core/bitstreams/29151bfa-ffb1-4ec7-a317-df616605878d/content">Salas García (2025)</a><a class="detail-link" href="#salas-2025">詳細</a><span class="tag">博士論文</span></div><p>西サクソン語資料では男性 a 語幹からの複数語尾拡張を確認せず。初期中英語の南部資料（LAEME）では -s の拡張が -n 系を上回る。</p></div>
+<div class="barlabel">類推的拡張が見られた268例の内訳（初期中英語資料）</div>
+<div class="bar" role="img" aria-label="s系190例70.9パーセント、n系78例29.1パーセント"><div class="bar-s">190 (70.9%)</div><div class="bar-n">78 (29.1%)</div></div>
+<div class="bar-legend"><span>■ -s 系（a 語幹）</span><span>■ -n 系（n 語幹）</span></div>
+<p class="note">出典：同論文 §10.14。全複数形に占める比率ではない。</p>
+</section>
+</div>
+<div class="related" aria-label="関連研究">
+<article><b><a href="https://doi.org/10.1017/S1360674318000333">Baechler (2020)</a><a class="detail-link" href="#baechler-2020">詳細</a></b><p>1200年頃の南西中部資料。屈折消失の過程で類推・再分析による新体系が形成される。</p></article>
+<article><b><a href="https://doi.org/10.1017/9781009205702.018">Adamczyk (2025)</a><a class="detail-link" href="#adamczyk-2025">詳細</a></b><p>歴史形態論の総説。屈折体系の再編と言語接触の触媒的役割を整理。</p></article>
+<article><b><a href="https://scholarlypublications.universiteitleiden.nl/handle/1887/5007162">van Baalen (2026)</a><a class="detail-link" href="#vanbaalen-2026">詳細</a></b><p>説教集写本の自動校合。1150年頃以降に形態・綴字の更新が増加（s-複数形の直接研究ではない）。</p></article>
+</div>
+<div class="statement"><strong>今後の論点：</strong>北部の接触による促進と南部の書記規範による抑制・観測差を分けて検証する。書記規範は Salas García が属格拡張について論じた可能性であり、複数形への影響は未確定。</div>
+<div class="sources">出典：研究者名のリンクから論文・論文要旨・大学リポジトリにアクセス可能。Salas García は <em>Extension and Syncretism: A Study of Case in Old and Middle English</em>（Sevilla, 2025, §§9.7, 10.14, 11.1）。追補：Rodríguez Ledesma の <a href="#rodriguez-2024">2024年（Owun）</a>・<a href="#rodriguez-2025">2025年（Farman）</a> の直接的研究も追加。選択的レビュー（2027年1月）。</div>
+</section>
+
+<section class="slide detail" id="baechler-2020" aria-labelledby="baechler-2020-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="baechler-2020-title">Baechler (2020)：屈折の消失と体系の再編</h2><p class="sub">初期中英語では古い屈折クラスが崩れながら、新たな形態体系が形成された</p></div><span class="num">3 / 10</span></div>
+<p class="meta">Raffaela Baechler, “Analogy, reanalysis and exaptation in Early Middle English: the emergence of a new inflectional system”</p>
+<div class="content-grid"><section class="panel"><h3>研究対象と方法</h3><ul><li>1200年頃、南西中部方言の <em>Lambeth Homilies</em> を分析。</li><li>名詞の屈折パラダイムを比較し、屈折クラス内・クラス間の類推を調べる。</li></ul></section><section class="panel"><h3>主な結果</h3><ul><li>異形態の減少と格形の融合が進む一方、新たな体系が成立。</li><li>語幹別の古い屈折クラスが弱変化を除きほぼ消失し、性が屈折形を予測する重要な情報となった。</li></ul></section></div>
+<div class="exhibit"><h3>古い屈折体系から新しい区別へ（研究結果の模式化）</h3><div class="roles"><div class="role"><b>数</b><p>単数と複数</p></div><div class="role"><b>性</b><p>女性と非女性</p></div><div class="role"><b>所有関係</b><p>所有と非所有</p></div></div></div>
+<div class="statement"><strong>s-複数形への示唆：</strong>語尾の摩耗だけでなく、類推と再分析が体系を組み替える。ただし、この資料だけで -s の全国的な勝利は説明できない。</div>
+<div class="sources">出典：<em>English Language &amp; Linguistics</em> 24(1), 123–152. <a href="https://doi.org/10.1017/S1360674318000333">DOI / 出版社</a>（2019年先行公開、2020年巻号。公開要旨に基づく）。</div>
+</section>
+<section class="slide detail" id="emonds-2020" aria-labelledby="emonds-2020-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="emonds-2020-title">Emonds (2020)：北ゲルマン語起源仮説</h2><p class="sub">現代英語の複数語尾の有声性に着目し、従来の系統的説明に異議を唱える</p></div><span class="num">4 / 10</span></div>
+<p class="meta">Joseph Emonds, “The Scandinavian Source of Middle English Inflections”</p>
+<div class="content-grid"><section class="panel"><h3>研究の論点</h3><ul><li>現代英語では cats /s/、dogs /z/、horses /ɪz/ のような異形態がある。</li><li>Emonds は複数接辞の基底形が有声の /z/ であると分析し、古英語 -as の直接的継承では説明しにくいと主張。</li></ul></section><section class="panel"><h3>対立仮説の内容</h3><ul><li>共通スカンディナヴィア語の非中性名詞の構造格複数を標示した -z に由来すると提唱。</li><li>大陸スカンディナヴィア語では -z が -r へ変化したが、イングランドのノルド語ではこれが及ばなかったと仮定。</li></ul></section></div>
+<div class="exhibit"><h3>二つの歴史的説明</h3><table class="compare"><thead><tr><th scope="col">標準的な見解</th><th scope="col">Emonds の提案</th></tr></thead><tbody><tr><td>古英語 -as から中英語 -es へ</td><td>共通スカンディナヴィア語 -z の継承</td></tr><tr><td>西ゲルマン語系統の英語内部で一般化</td><td>北ゲルマン語系の構造を中英語が継承</td></tr></tbody></table></div>
+<div class="statement"><strong>評価：</strong>語尾の北ゲルマン語起源は少数説。現代の音韻分析だけでは歴史的起源を確定できず、古英語で確認される -as の拡張との整合性が課題となる。</div>
+<div class="sources">出典：<em>Rivista di Grammatica Generativa</em> 42, 1–31 (2020). <a href="https://www.researchgate.net/publication/352837650_The_Scandinavian_Source_of_Middle_English_Inflections">著者公開版</a>（公開要旨に基づく）。</div>
+</section>
+<section class="slide detail" id="rodriguez-2022" aria-labelledby="rodriguez-2022-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="rodriguez-2022-title">Rodríguez Ledesma (2022)：北部の初期段階</h2><p class="sub">10世紀の北部資料では属格 -es の一般化が複数 -as より進んでいた</p></div><span class="num">5 / 10</span></div>
+<p class="meta">Nieves Rodríguez Ledesma, “Changes in progress in late Northumbrian: the extension of -s as genitive and plural marker”</p>
+<div class="content-grid"><section class="panel"><h3>対象と方法</h3><ul><li>リンディスファーン福音書、ダラム祈祷書の古英語語間注釈。</li><li>屈折型、語のタイプ・トークン頻度、文法的文脈、ラテン語の対応語、写本内の分布を検討。</li></ul></section><section class="panel"><h3>主要結果</h3><ul><li>属格単数 -es は多くの名詞クラスに拡張。</li><li>主・対格複数 -as は親族名詞、弱変化名詞、一部の中性名詞などに散発的に出現。母音語尾も依然として競合していた。</li></ul></section></div>
+<div class="exhibit"><h3>同じ -s でも拡張の進み方が異なる</h3><table class="compare"><thead><tr><th scope="col">属格単数 -es</th><th scope="col">主・対格複数 -as</th></tr></thead><tbody><tr><td>多くのクラスに広く分布</td><td>他のクラスへの拡張は初期段階</td></tr><tr><td>男性・中性 a 語幹が供給源</td><td>男性 a 語幹が主な供給源。母音複数と競合</td></tr></tbody></table></div>
+<div class="statement"><strong>意義：</strong>ノルマン征服以前に複数 -as の類推が始まっていた。ただし、2資料の結果から古ノルド語接触の因果効果や南方伝播は確定できない。</div>
+<div class="sources">出典：<em>English Language &amp; Linguistics</em> 26(4), 697–722. <a href="https://doi.org/10.1017/S1360674321000435">DOI / 本文</a>（§7 Conclusions を確認）。</div>
+</section>
+<section class="slide detail" id="rodriguez-2024" aria-labelledby="rodriguez-2024-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="rodriguez-2024-title">Rodríguez Ledesma (2024)：Owun の注釈</h2><p class="sub">北部方言内部にも、類推的拡張の進行速度の差があった</p></div><span class="num">6 / 10</span></div>
+<p class="meta">Nieves Rodríguez Ledesma, “Analogical changes in the nominal morphology of Owun’s gloss to the Rushworth Gospels”</p>
+<div class="content-grid"><section class="panel"><h3>対象と方法</h3><ul><li>10世紀後半のラッシュワース福音書の Owun による注釈（Rushworth²）。</li><li>属格単数 -es、主・対格複数 -as、属格複数 -ena の類推を定量調査し、Aldred のリンディスファーン注釈と比較。</li></ul></section><section class="panel"><h3>主要結果</h3><ul><li>複数 -as は歴史的に ō 語幹の -ung 名詞、親族名詞、特定の中性 a 語幹名詞にも出現。</li><li>リンディスファーンより拡張は限定的であり、単なる写しでは説明しきれない差がある。</li></ul></section></div>
+<div class="exhibit"><h3>資料間の差（複数 -as の類推的拡張）</h3><table class="compare"><thead><tr><th scope="col">Rushworth²：Owun</th><th scope="col">Lindisfarne：Aldred</th></tr></thead><tbody><tr><td>例：costung, fæder, sedl</td><td>左記と同系統の名詞に加え、弱変化名詞や複数の中性名詞にも拡張</td></tr><tr><td>より限定的な分布</td><td>より多くの語彙に分布</td></tr></tbody></table></div>
+<div class="statement"><strong>意義：</strong>北部を均質な革新地域と見なすのではなく、方言差と書写者差を区別して分析する必要がある。写本の差は接触効果そのものの測定ではない。</div>
+<div class="sources">出典：<em>English Studies</em> 105(1), 2024. <a href="https://doi.org/10.1080/0013838X.2023.2289308">DOI</a> / <a href="https://idus.us.es/server/api/core/bitstreams/616e2819-fa51-48d4-afbb-fb65d9220f2f/content">著者最終稿</a>（§6 結論を確認）。</div>
+</section>
+<section class="slide detail" id="rodriguez-2025" aria-labelledby="rodriguez-2025-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="rodriguez-2025-title">Rodríguez Ledesma (2025)：Farman の注釈</h2><p class="sub">マーシア方言の名詞形態論とラテン語借用語の適応を調べる</p></div><span class="num">7 / 10</span></div>
+<p class="meta">Nieves Rodríguez-Ledesma, “Fariseas lufigaþ forþmestu setulas: Loanwords and Analogical Changes in the Nominal Morphology of Farman’s Gloss to the Rushworth Gospels”</p>
+<div class="content-grid"><section class="panel"><h3>対象と方法</h3><ul><li>ラッシュワース福音書の Farman による語間注釈（Rushworth¹）。</li><li>男性 a 語幹複数 -as の他クラスへの拡張と、弱変化名詞の属格複数 -ena の拡張を調査。</li></ul></section><section class="panel"><h3>比較の狙い</h3><ul><li>ラテン語借用語にどの屈折語尾が付くかを調べ、生産的なパラダイムへの取り込みを検討。</li><li>Aldred のリンディスファーン注釈との比較により、類推の規模と語彙的適応の差を検証。</li></ul></section></div>
+<div class="exhibit"><h3>分析の三つの観点</h3><div class="roles"><div class="role"><b>複数 -as</b><p>男性 a 語幹から他クラスへ</p></div><div class="role"><b>属格複数 -ena</b><p>n 語幹から a 語幹へ</p></div><div class="role"><b>借用語</b><p>ラテン語語彙の英語屈折への適応</p></div></div></div>
+<div class="statement"><strong>意義と確認範囲：</strong>2025年の査読論文であり、s-複数形を直接対象とする重要な研究。公開要旨までは確認したが、具体的な結果・数値は本文を入手してから評価する。</div>
+<div class="sources">出典：<em>English Studies</em> 106(8), 1297–1319. 2025年8月12日オンライン公開。<a href="https://doi.org/10.1080/0013838X.2025.2536004">DOI / 出版社</a>（要旨・書誌を確認）。</div>
+</section>
+<section class="slide detail" id="salas-2025" aria-labelledby="salas-2025-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="salas-2025-title">Salas García (2025)：南部資料の再評価</h2><p class="sub">西サクソン語と初期中英語南部方言の間で、複数語尾の類推的拡張が進展</p></div><span class="num">8 / 10</span></div>
+<p class="meta">Carmen Salas García, <em>Extension and Syncretism: A Study of Case in Old and Middle English</em>（セビリア大学博士論文）</p>
+<div class="content-grid"><section class="panel"><h3>対象と方法</h3><ul><li>古英語：アングロサクソン年代記、西サクソン福音書など。</li><li>初期中英語：LAEME の南部資料。属格と主・対格複数について、語幹クラス別に歴史的語尾と革新的語尾を比較。</li></ul></section><section class="panel"><h3>主要結果</h3><ul><li>西サクソン語の主・対格複数259例には他クラスへの -as 拡張が見られなかった。</li><li>初期中英語の借用語112例中100例（89.3%）が -es を取った。生産性を示す一つの証拠。</li></ul></section></div>
+<div class="exhibit"><h3>初期中英語の類推的拡張268例</h3><div class="bar" role="img" aria-label="-s 系190例70.9%、-n 系78例29.1%"><div class="bar-s">-s 系 190例 (70.9%)</div><div class="bar-n">-n 系 78例 (29.1%)</div></div><p class="note">母数は語尾の類推的拡張が見られた268例。全複数形や全名詞の採用率ではない。</p></div>
+<div class="statement"><strong>意義：</strong>南部では -s と -n の競合が確認できる。西サクソン書記規範による抑制は検討に値するが、話し言葉との乖離や因果関係は未確定。</div>
+<div class="sources">出典：セビリア大学, 2025年。<a href="https://idus.us.es/server/api/core/bitstreams/29151bfa-ffb1-4ec7-a317-df616605878d/content">博士論文本文</a>（§§9.7, 10.14, 11.1 を確認）。</div>
+</section>
+<section class="slide detail" id="adamczyk-2025" aria-labelledby="adamczyk-2025-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="adamczyk-2025-title">Adamczyk (2025)：歴史形態論の最新概説</h2><p class="sub">屈折の変化を、長期的な体系再編と接触の観点から位置づける</p></div><span class="num">9 / 10</span></div>
+<p class="meta">Elżbieta Adamczyk, “Historical Morphology”, <em>The New Cambridge History of the English Language</em></p>
+<div class="content-grid"><section class="panel"><h3>総説の対象</h3><ul><li>古英語から現代英語に至る名詞・動詞の屈折形態論を時代別に概観。</li><li>格・数・性、時制・法などの標示方法がどう変化したかを検討。</li></ul></section><section class="panel"><h3>主な視点</h3><ul><li>類推や屈折形の変化と、英語の類型的な移行との関係に注目。</li><li>ケルト諸語、古ノルド語、ノルマン・フランス語との接触を形態変化の潜在的な触媒として検討。</li></ul></section></div>
+<div class="exhibit"><h3>s-複数形を検討するための三つの枠組み</h3><div class="roles"><div class="role"><b>形態論</b><p>屈折クラスの再編と類推</p></div><div class="role"><b>言語類型</b><p>格・性・数の標示方法の変化</p></div><div class="role"><b>言語接触</b><p>内的変化への促進効果</p></div></div></div>
+<div class="statement"><strong>位置づけ：</strong>s-複数形に特化した新規データの提示ではなく、複数の説明を歴史形態論全体の中で比較するための最新総説。</div>
+<div class="sources">出典：Laura Wright &amp; Raymond Hickey (eds.), <em>The New Cambridge History of the English Language</em>, 468–544. 2025年10月30日公開。<a href="https://doi.org/10.1017/9781009205702.018">DOI / 出版社</a>（公開要旨に基づく）。</div>
+</section>
+<section class="slide detail" id="vanbaalen-2026" aria-labelledby="vanbaalen-2026-title">
+<div class="slide-head"><div><div class="eyebrow">近年の研究動向</div><h2 id="vanbaalen-2026-title">van Baalen (2026)：写本の保守性と更新</h2><p class="sub">古英語説教集の後代写本を自動校合し、書写時の言語変化を分析</p></div><span class="num">10 / 10</span></div>
+<p class="meta">Amos van Baalen, <em>Tracing Transitional English in the Long Twelfth Century: A Corpus-Based Study of Updated Old English Homilies Using Automatic Collation</em>（博士論文）</p>
+<div class="content-grid"><section class="panel"><h3>対象と方法</h3><ul><li>1050～1215年頃に書写された Ælfric の説教集。</li><li>複数写本の自動校合により COPYCÆT コーパスを構築。10編の説教の複製写本から約13.5万語を収録。</li></ul></section><section class="panel"><h3>主要結果</h3><ul><li>名詞の与格複数語尾の鼻音消失を形態・綴字変化の事例として分析。</li><li>1150年頃以降の写本で形態・綴字の更新と語彙置換が増加し、両者の関連が見られた。</li></ul></section></div>
+<div class="exhibit"><h3>写本の変化（論文要旨に基づく概略）</h3><table class="compare"><thead><tr><th scope="col">1050～1150年頃</th><th scope="col">1150～1215年頃</th></tr></thead><tbody><tr><td>保守的な語形・語彙が中心</td><td>形態・綴字・語彙の更新がより頻繁</td></tr><tr><td>古い言語形式を保持する写本</td><td>新しい言語形式が写本に反映されやすい</td></tr></tbody></table></div>
+<div class="statement"><strong>意義：</strong>書写慣習による観測差を検討する方法を示す。ただし、対象の与格複数鼻音消失は -s の一般化そのものとは異なる。</div>
+<div class="sources">出典：LOT Dissertation Series 729, 2026. <a href="https://scholarlypublications.universiteitleiden.nl/handle/1887/5007162">大学リポジトリ</a> / <a href="https://doi.org/10.34894/9SAPZI">COPYCÆT データセット</a>（公開要旨・データセット記述に基づく）。</div>
+</section>
+</main>
+<footer class="site"><a href="../../">英語史研究ポータルへ戻る</a></footer>
+</body>
+</html>
